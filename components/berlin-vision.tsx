@@ -225,9 +225,10 @@ export default function BerlinVision() {
   const f = t.finishes[fi]
 
   const c = useMemo(() => {
-    const build = p.size * COST,
-      neben = build * (f.pct / 100)
-    const total = build + neben
+    const build = p.size * COST
+    const bnk = p.size * BNK
+    const fitout = f.fitout
+    const total = build + bnk + fitout
     const need = Math.max(0, total - ek)
     const kfw = Math.min(KFW_MAX, need),
       bank = Math.max(0, need - kfw)
@@ -239,7 +240,7 @@ export default function BerlinVision() {
     const mkt = p.size * MKT,
       mktSave = mkt - total,
       mktPct = (mktSave / mkt) * 100
-    return { build, neben, total, kfw, bank, moLoan, moHaus, moHeat, moNet, moTotal, mkt, mktSave, mktPct }
+    return { build, bnk, fitout, total, kfw, bank, moLoan, moHaus, moHeat, moNet, moTotal, mkt, mktSave, mktPct }
   }, [pi, fi, ek, p, f])
 
   const th: any = dark
@@ -379,7 +380,8 @@ export default function BerlinVision() {
             <Expand label={t.howCalc} open={showCost} toggle={() => setShowCost(!showCost)} th={th}>
               <R l={t.rows.grund} v={t.free} th={th} />
               <R l={t.rows.build} s={p.size + "m² x " + fmt(COST) + "€"} v={eur(c.build)} th={th} />
-              <R l={t.rows.neben} s={f.pct + "%"} v={eur(c.neben)} th={th} />
+              <R l={t.rows.bnk} s={p.size + "m² x " + fmt(BNK) + "€"} v={eur(c.bnk)} th={th} />
+              <R l={t.rows.fitout} s={f.label} v={eur(c.fitout)} th={th} />
               <R l={t.rows.grst} v={t.noGrst} th={th} />
               <Hr th={th} />
               <R l={t.rows.total} v={eur(c.total)} b ac th={th} />
